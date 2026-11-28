@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishflow Project - Track, Contact, Admin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{ --yellow:#F3CC0D; --charcoal:#1A1A1A; --cream:#FFF8DC; --teal:#0E7C7B; }
+  body{ background:var(--cream); font-family:Arial, sans-serif; }
+  header{ background:var(--yellow); padding:14px 0; position:sticky; top:0; z-index:10; }
+  .logo{ font-weight:900; font-size:24px; } .logo span{ color:var(--teal); }
+  .nav-link{ color:#1A1A1A!important; font-weight:700; }
+  .btn-dark-custom{ background:var(--charcoal); color:var(--yellow); border:none; padding:13px 22px; border-radius:12px; font-weight:800; }
+  .btn-teal{ background:var(--teal); color:white; border:none; padding:13px 22px; border-radius:12px; font-weight:800; }
+  .card-custom{ border:none; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.08); background:white; }
+  .badge-yellow{ background:var(--yellow); color:#000; font-weight:800; } .badge-teal{ background:var(--teal); color:white; }
+  .small-muted{ color:#666; font-size:13px; }
+  .timeline{ display:flex; justify-content:space-between; position:relative; margin:30px 0 10px; }
+  .timeline::before{ content:''; position:absolute; top:20px; left:0; right:0; height:6px; background:#eee; border-radius:999px; }
+  .timeline-progress{ position:absolute; top:20px; left:0; height:6px; background:var(--teal); border-radius:999px; transition:width .6s; }
+  .step{ text-align:center; position:relative; z-index:2; flex:1; } .step-circle{ width:42px; height:42px; border-radius:50%; background:#eee; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-size:18px; border:3px solid white; } .step.active .step-circle{ background:var(--yellow); } .step.done .step-circle{ background:var(--teal); color:white; } .step b{ font-size:12px; display:block; } .step span{ font-size:11px; color:#666; }
+  .order-img{ width:60px; height:60px; object-fit:cover; border-radius:12px; }
+  .admin-box{ background:var(--charcoal); color:white; border-radius:20px; }
+  footer{ background:var(--charcoal); color:white; } footer a{ color:var(--yellow); text-decoration:none; }
+</style>
+</head>
+<body>
+<header><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2"><div class="logo">FISHFLOW <span>PROJECT</span></div><nav class="d-flex gap-3 flex-wrap"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="shop.html#select-product">Shop</a><a class="nav-link" href="track.html">Track Order</a><a class="nav-link" href="#contact">Contact</a><a class="nav-link" href="#admin">Admin Login</a></nav><a href="shop.html#select-product" class="btn btn-dark">Shop Now</a></div></header>
+<div class="container py-4">
+  <div class="card card-custom p-4" id="track"><div class="d-flex justify-content-between flex-wrap gap-2"><div><span class="badge badge-yellow px-3 py-2 rounded-pill">TRACK ORDER</span><h2 class="fw-bold mt-2 mb-1">Where Is My Fish?</h2><p class="small-muted mb-0">Enter your Order ID from checkout.</p></div><div><span class="badge badge-teal px-3 py-2">Live Tracking</span></div></div>
+  <div class="d-flex gap-2 flex-wrap mt-3"><input id="orderIdInput" class="form-control" style="max-width:320px;" placeholder="Enter Order ID"><button class="btn-teal" onclick="trackOrder()">Track Order</button></div>
+  <div id="trackResult" class="d-none mt-4"><div class="row g-3"><div class="col-md-4"><div class="p-3 rounded" style="background:#FFF8DC;"><b>Order: <span id="rId"></span></b><br><span class="small">Customer: <b id="rCustomer"></b></span><br><span class="small">Phone: <b id="rPhone"></b></span><br><span class="small">Date: <b id="rDate"></b></span><br><span class="small">Total: <b id="rTotal"></b></span><br><span class="small">Payment: <b id="rPay"></b></span></div></div><div class="col-md-8"><div class="d-flex gap-2 align-items-center"><img id="rImg" src="images/bucket.jpg" class="order-img"><div><b id="rItem"></b><br><span class="small-muted" id="rNote"></span></div><span class="badge badge-teal ms-auto" id="rStatus"></span></div></div></div><div class="timeline"><div class="timeline-progress" id="timelineBar" style="width:0%;"></div><div class="step" id="s1"><div class="step-circle">✓</div><b>Received</b><span>Order Confirmed</span></div><div class="step" id="s2"><div class="step-circle">🍳</div><b>Preparing</b><span>Packing Fish</span></div><div class="step" id="s3"><div class="step-circle">🛵</div><b>Out For Delivery</b><span>Rider On The Way</span></div><div class="step" id="s4"><div class="step-circle">📦</div><b>Delivered</b><span>Enjoy Your Fish</span></div></div><div class="alert alert-success mb-0" id="rMessage"></div></div><div id="trackEmpty" class="alert alert-warning mt-3 mb-0">No order found yet. Enter your Order ID above.</div></div>
+  <div class="row g-4 mt-4"><div class="col-lg-7" id="contact"><div class="card card-custom p-4"><h4 class="fw-bold">Contact Fishflow Project</h4><p class="small-muted">Send us a message. We reply on WhatsApp within 1 hour.</p><div class="row g-2"><div class="col-md-6"><input id="cName" class="form-control" placeholder="Your Name *"></div><div class="col-md-6"><input id="cPhone" class="form-control" placeholder="WhatsApp *"></div><div class="col-12"><input id="cSubject" class="form-control" placeholder="Subject"></div><div class="col-12"><textarea id="cMsg" class="form-control" rows="4" placeholder="Your message..."></textarea></div><div class="col-12 d-flex gap-2 flex-wrap"><button class="btn-dark-custom" onclick="sendContact()">Send Message</button><a class="btn-teal text-decoration-none" href="https://wa.me/2340000000000?text=Hello%20Fishflow%20Project" target="_blank">Chat On WhatsApp</a></div><div id="contactSuccess" class="alert alert-success d-none mt-2 mb-0"></div></div><hr><div class="row g-3 text-center"><div class="col-md-4"><b>WhatsApp</b><br><span class="small-muted">+234 000 000 0000</span></div><div class="col-md-4"><b>Email</b><br><span class="small-muted">hello@fishflowproject.com</span></div><div class="col-md-4"><b>Location</b><br><span class="small-muted">Lagos, Nigeria</span></div></div></div></div>
+  <div class="col-lg-5" id="admin"><div class="card card-custom p-0 overflow-hidden"><div class="admin-box p-4"><h4 class="fw-bold mb-1">Admin Login</h4><p class="small mb-0">For Fishflow Project Admin Only. Secure Login.</p></div><div class="p-4"><label class="small fw-bold">Admin Email</label><input id="adminEmail" class="form-control mb-2" placeholder="Enter your admin email" autocomplete="off"><label class="small fw-bold">Password</label><input id="adminPass" type="password" class="form-control mb-2" placeholder="Enter your password" autocomplete="off"><div class="d-grid"><button class="btn-dark-custom" onclick="adminLogin()">Login To Admin Dashboard</button></div><div id="adminMsg" class="alert alert-danger d-none mt-3 mb-0"></div><div class="p-3 rounded mt-3" style="background:#FFF8DC;"><b>Secure:</b><br><span class="small">Only admins created in Admin Dashboard can login. No demo password is shown here.</span></div></div></div></div></div>
+  <div class="card card-custom p-4 mt-4"><h5 class="fw-bold">Frequently Asked Questions</h5><div class="row g-3 mt-1"><div class="col-md-4"><b>How long is delivery?</b><br><span class="small-muted">Same day in Lagos if you order before 2pm.</span></div><div class="col-md-4"><b>How do I pay?</b><br><span class="small-muted">Paystack, Flutterwave, PayPal, Interswitch.</span></div><div class="col-md-4"><b>How do I track?</b><br><span class="small-muted">Use your Order ID from checkout on this page.</span></div></div></div>
+</div>
+<footer class="text-center py-4 small mt-4"><a href="index.html">Home</a> • <a href="shop.html#select-product">Shop</a> • <a href="track.html">Track Order</a> • Fishflow Project</footer>
+<script>
+function showResult(id, customer, phone, date, total, pay, item, img, status, note, msg){
+  const result=document.getElementById('trackResult'); const empty=document.getElementById('trackEmpty');
+  empty.classList.add('d-none'); result.classList.remove('d-none');
+  document.getElementById('rId').textContent=id; document.getElementById('rCustomer').textContent=customer; document.getElementById('rPhone').textContent=phone; document.getElementById('rDate').textContent=date; document.getElementById('rTotal').textContent=total; document.getElementById('rPay').textContent=pay; document.getElementById('rItem').textContent=item; document.getElementById('rImg').src=img; document.getElementById('rNote').textContent=note; document.getElementById('rStatus').textContent=status; document.getElementById('rMessage').textContent=msg;
+  const stepMap={'Received':1,'Preparing':2,'Out For Delivery':3,'Delivered':4}; const stepNum=stepMap[status]||1;
+  ['s1','s2','s3','s4'].forEach((sid,idx)=>{ const el=document.getElementById(sid); el.classList.remove('done','active'); if(idx<stepNum-1) el.classList.add('done'); if(idx===stepNum-1) el.classList.add('active'); });
+  document.getElementById('timelineBar').style.width=((stepNum-1)/3*100)+'%'; result.scrollIntoView({behavior:'smooth'});
+}
+async function trackOrder(){
+  let id=(document.getElementById('orderIdInput').value||'').trim().toUpperCase(); if(!id){ alert('Please enter Order ID'); return; }
+  try{
+    const res=await fetch('/api/track/'+id); const data=await res.json();
+    if(data.found){ const o=data.order; const items=JSON.parse(o.items||'[]'); const firstItem=items[0]?items[0].name+' x '+items[0].qty:'Fish Order'; let img='images/bucket.jpg'; const low=firstItem.toLowerCase(); if(low.includes('stockfish')) img='images/stockfish.jpg'; if(low.includes('titus')) img='images/titus.jpg'; if(low.includes('crayfish')) img='images/crayfish.jpg'; if(low.includes('croaker')) img='images/croaker.jpg'; if(low.includes('fresh')) img='images/freshcatfish.jpg'; showResult(o.id,o.customer_name,o.customer_phone,o.date,'N'+o.total.toLocaleString(),o.payment+' - Paid',firstItem,img,o.status,'Status: '+o.status,'Order '+o.id+' is '+o.status); return; }
+  }catch(e){}
+  document.getElementById('trackResult').classList.add('d-none'); const empty=document.getElementById('trackEmpty'); empty.classList.remove('d-none'); empty.textContent='Order '+id+' not found. Check your Order ID from checkout.';
+}
+function sendContact(){ if(!document.getElementById('cName').value||!document.getElementById('cPhone').value||!document.getElementById('cMsg').value){ alert('Please fill Name, WhatsApp and Message'); return; } const el=document.getElementById('contactSuccess'); el.classList.remove('d-none'); el.innerHTML='Message sent. Thank you '+document.getElementById('cName').value+'. We will reply on WhatsApp to '+document.getElementById('cPhone').value; document.getElementById('cName').value=''; document.getElementById('cPhone').value=''; document.getElementById('cSubject').value=''; document.getElementById('cMsg').value=''; }
+// SECURED LOGIN - NO DEMO FALLBACK, NO DEMO PASSWORD
+async function adminLogin(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const pass=document.getElementById('adminPass').value.trim();
+  const msg=document.getElementById('adminMsg');
+  msg.classList.add('d-none');
+  if(!email||!pass){ msg.classList.remove('d-none'); msg.textContent='Please enter email and password.'; return; }
+  try{
+    const res=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+    const data=await res.json();
+    if(data.success){
+      localStorage.setItem('fishflow_admin','loggedin');
+      localStorage.setItem('fishflow_admin_email',email);
+      localStorage.setItem('fishflow_admin_name',data.name||'Admin');
+      window.location.href='admin.html'; return;
+    } else {
+      msg.classList.remove('d-none'); msg.textContent='Wrong email or password. Access denied.';
+    }
+  }catch(e){
+    msg.classList.remove('d-none'); msg.textContent='Cannot connect to server. Make sure node server.js is running.';
+  }
+}
+</script>
+</body>
+</html>

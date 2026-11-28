@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishflow Project - Fresh & Smoked Fish In Lagos</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{ --yellow:#F3CC0D; --charcoal:#1A1A1A; --cream:#FFF8DC; --teal:#0E7C7B; }
+  body{ background:var(--cream); font-family:Arial, sans-serif; }
+  header{ background:var(--yellow); padding:14px 0; position:sticky; top:0; z-index:1000; }
+  .logo{ font-weight:900; font-size:24px; color:var(--charcoal); text-decoration:none; } .logo span{ color:var(--teal); }
+  .nav-link{ color:var(--charcoal)!important; font-weight:700; cursor:pointer; }
+  .btn-dark-custom{ background:var(--charcoal); color:var(--yellow); border:none; padding:13px 22px; border-radius:12px; font-weight:800; display:inline-block; text-decoration:none; cursor:pointer; }
+  .btn-teal{ background:var(--teal); color:white; border:none; padding:13px 22px; border-radius:12px; font-weight:800; display:inline-block; text-decoration:none; cursor:pointer; }
+  .btn-yellow{ background:var(--yellow); color:#000; border:none; padding:13px 22px; border-radius:12px; font-weight:800; display:inline-block; text-decoration:none; cursor:pointer; }
+  .hero{ background:var(--charcoal); color:white; border-radius:24px; overflow:hidden; }
+  .hero-img{ width:100%; height:100%; object-fit:cover; min-height:320px; }
+  .card-custom{ border:none; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.08); overflow:hidden; background:white; cursor:pointer; }
+  .card-custom img{ height:200px; object-fit:cover; width:100%; }
+  .badge-yellow{ background:var(--yellow); color:#000; font-weight:800; } .badge-teal{ background:var(--teal); color:white; }
+  .price{ font-weight:900; font-size:20px; } .small-muted{ color:#666; font-size:13px; }
+  .slideshow{ position:relative; height:340px; border-radius:24px; overflow:hidden; background:#1A1A1A; }
+  .slide{ position:absolute; inset:0; opacity:0; transition:opacity .6s; pointer-events:none; } .slide.active{ opacity:1; pointer-events:auto; }
+  .slide img{ width:100%; height:100%; object-fit:cover; }
+  .slide-text{ position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent, rgba(0,0,0,.85)); color:white; padding:30px 20px 20px; pointer-events:none; }
+  .slide-text a{ pointer-events:auto; }
+  .dot{ width:12px; height:12px; border-radius:50%; background:#ddd; border:none; cursor:pointer; } .dot.active{ background:var(--yellow); }
+  footer{ background:var(--charcoal); color:white; } footer a{ color:var(--yellow); text-decoration:none; }
+  .testi-img{ width:60px; height:60px; border-radius:50%; object-fit:cover; }
+</style>
+</head>
+<body>
+<header><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2"><a href="index.html" class="logo">FISHFLOW <span>PROJECT</span></a><nav class="d-flex gap-3 flex-wrap"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="shop.html#select-product">Shop</a><a class="nav-link" href="track.html">Track Order</a><a class="nav-link" href="track.html#contact">Contact</a><a class="nav-link" href="track.html#admin">Admin</a></nav><a href="shop.html#select-product" class="btn btn-dark">Shop Now - Click Here</a></div></header>
+<div class="container py-4">
+  <div class="hero p-4 p-md-5"><div class="row align-items-center g-4"><div class="col-md-6"><span class="badge badge-yellow px-3 py-2 rounded-pill">FRESH • SMOKED • DRIED • LAGOS</span><h1 class="fw-bold mt-3" style="font-size:42px; line-height:1.1;">Clean Fish.<br>Fast Delivery.<br>Fishflow Project.</h1><p class="mt-2">Smoked Catfish Bucket, Fresh Catfish, Titus, Stockfish, Croaker, Crayfish. Sand-free, hygienically packed. Same day delivery in Lagos.</p><div class="d-flex gap-2 flex-wrap mt-3"><a href="shop.html#select-product" class="btn-yellow">Shop Now - See All Fish</a><a href="track.html" class="btn-teal">Track My Order</a></div><p class="small mt-3 mb-0">Pay with Paystack, Flutterwave, PayPal, Interswitch • Secure Checkout</p></div><div class="col-md-6"><img src="images/bucket.jpg" class="hero-img rounded" alt="Smoked Catfish Bucket" style="border-radius:20px;"></div></div></div>
+  <h3 class="fw-bold mt-5 mb-3">Featured Fish - Click To Shop</h3>
+  <div class="slideshow" id="slideshow">
+    <div class="slide active"><img src="images/bucket.jpg"><div class="slide-text"><h4 class="fw-bold mb-1">Smoked Catfish Bucket - N15,000</h4><p class="small mb-2">Our Best Seller. Exactly as seen.</p><a href="shop.html#select-product" class="btn-yellow">Buy This Now</a></div></div>
+    <div class="slide"><img src="images/smokedcatfish.jpg"><div class="slide-text"><h4 class="fw-bold mb-1">Smoked Catfish 1kg - N12,500</h4><p class="small mb-2">Hygienically smoked, sealed.</p><a href="shop.html#select-product" class="btn-yellow">Buy This Now</a></div></div>
+    <div class="slide"><img src="images/freshcatfish.jpg"><div class="slide-text"><h4 class="fw-bold mb-1">Fresh Catfish - N8,500</h4><p class="small mb-2">Live / Table Size. Farm raised.</p><a href="shop.html#select-product" class="btn-yellow">Buy This Now</a></div></div>
+    <div class="slide"><img src="images/stockfish.jpg"><div class="slide-text"><h4 class="fw-bold mb-1">Stockfish - N18,000</h4><p class="small mb-2">For Oha, Banga, Ofe Akwu.</p><a href="shop.html#select-product" class="btn-yellow">Buy This Now</a></div></div>
+  </div>
+  <div class="d-flex gap-2 justify-content-center mt-3"><button class="dot active" onclick="showSlide(0)"></button><button class="dot" onclick="showSlide(1)"></button><button class="dot" onclick="showSlide(2)"></button><button class="dot" onclick="showSlide(3)"></button></div>
+  <div class="text-center mt-2"><button class="btn btn-outline-dark" onclick="prevSlide()">Prev</button><button class="btn btn-dark" onclick="nextSlide()">Next Slide</button></div>
+  <h3 class="fw-bold mt-5 mb-3">Shop All 8 Products - Click Any Card</h3>
+  <div class="row g-3" id="homeProducts"></div>
+  <div class="row g-3 mt-4"><div class="col-md-4"><div class="card card-custom p-4 text-center"><h4>🧼</h4><b>Clean & Sand-Free</b><p class="small-muted mb-0">No sand, no dirt. Ready to cook.</p></div></div><div class="col-md-4"><div class="card card-custom p-4 text-center"><h4>🛵</h4><b>Same Day Lagos</b><p class="small-muted mb-0">Order before 2pm, get it today.</p></div></div><div class="col-md-4"><div class="card card-custom p-4 text-center"><h4>🔒</h4><b>Secure Payment</b><p class="small-muted mb-0">Paystack, Flutterwave, PayPal, Interswitch.</p></div></div></div>
+  <div class="card card-custom p-4 mt-4"><h4 class="fw-bold">Track Your Order Quickly</h4><p class="small-muted">Enter your Order ID from checkout.</p><div class="d-flex gap-2 flex-wrap"><input id="quickTrackInput" class="form-control" style="max-width:300px;" placeholder="e.g. FISH-2041"><button class="btn-teal" onclick="quickTrack()">Track Now</button><a href="track.html" class="btn-dark-custom">Go To Full Track Page</a></div><p id="quickTrackResult" class="small mt-2 mb-0"></p></div>
+  <h3 class="fw-bold mt-5 mb-3">What Customers Say</h3>
+  <div class="row g-3"><div class="col-md-4"><div class="card card-custom p-4"><div class="d-flex gap-2 align-items-center"><img src="images/catfish.jpg" class="testi-img"><div><b>Adaeze O. - Lekki</b><br><span class="small-muted">⭐⭐⭐⭐⭐</span></div></div><p class="mt-2 mb-0">The Smoked Catfish Bucket is exactly as seen. Clean, no sand. I ordered again.</p></div></div><div class="col-md-4"><div class="card card-custom p-4"><div class="d-flex gap-2 align-items-center"><img src="images/titus.jpg" class="testi-img"><div><b>Chidi E. - Ikeja</b><br><span class="small-muted">⭐⭐⭐⭐⭐</span></div></div><p class="mt-2 mb-0">Fast delivery. Stockfish was strong and fresh. Will buy again.</p></div></div><div class="col-md-4"><div class="card card-custom p-4"><div class="d-flex gap-2 align-items-center"><img src="images/crayfish.jpg" class="testi-img"><div><b>Fatima B. - Surulere</b><br><span class="small-muted">⭐⭐⭐⭐⭐</span></div></div><p class="mt-2 mb-0">Crayfish was clean and sweet. My soup tasted different. Thank you Fishflow.</p></div></div></div>
+  <div class="text-center mt-5 p-4 rounded" style="background:var(--yellow);"><h3 class="fw-bold">Want Bulk Order? Chat With Us</h3><p>For restaurants, resellers, parties.</p><a href="https://wa.me/2340000000000?text=Hello%20Fishflow%20Project" target="_blank" class="btn-dark-custom">Chat On WhatsApp</a><a href="track.html#contact" class="btn-teal ms-2">Contact Page</a></div>
+</div>
+<footer class="text-center py-4 small mt-4"><a href="index.html">Home</a> • <a href="shop.html#select-product">Shop</a> • <a href="track.html">Track Order</a> • <a href="track.html#contact">Contact</a> • Fishflow Project</footer>
+<script>
+let currentSlide=0; const slides=document.querySelectorAll('.slide'); const dots=document.querySelectorAll('.dot');
+function showSlide(n){ currentSlide=n; slides.forEach((s,i)=>s.classList.toggle('active',i===n)); dots.forEach((d,i)=>d.classList.toggle('active',i===n)); }
+function nextSlide(){ showSlide((currentSlide+1)%slides.length); } function prevSlide(){ showSlide((currentSlide-1+slides.length)%slides.length); } setInterval(nextSlide,5000);
+const homeProducts=[{id:1,name:"Smoked Catfish Bucket",price:15000,img:"images/bucket.jpg",badge:"BEST SELLER"},{id:2,name:"Smoked Catfish - 1kg Pack",price:12500,img:"images/smokedcatfish.jpg",badge:"SMOKED"},{id:3,name:"Fresh Catfish - Table Size",price:8500,img:"images/freshcatfish.jpg",badge:"FRESH"},{id:4,name:"Catfish - Premium",price:9500,img:"images/catfish.jpg",badge:"PREMIUM"},{id:5,name:"Titus / Mackerel - Smoked",price:7000,img:"images/titus.jpg",badge:"SMOKED"},{id:6,name:"Stockfish - Dried Cod",price:18000,img:"images/stockfish.jpg",badge:"DRIED"},{id:7,name:"Croaker - Fresh",price:11000,img:"images/croaker.jpg",badge:"FRESH"},{id:8,name:"Crayfish - Dried",price:6500,img:"images/crayfish.jpg",badge:"DRIED"}];
+async function loadHomeProducts(){ let list=homeProducts; try{ const res=await fetch('/api/products'); const data=await res.json(); if(data&&data.length>0){ list=data.map(p=>({id:p.id,name:p.name,price:p.price,img:p.img,badge:p.badge})); } }catch(e){} const box=document.getElementById('homeProducts'); box.innerHTML=list.map(p=>`<div class="col-md-3 col-6"><div class="card card-custom" onclick="window.location.href='shop.html#select-product'"><img src="${p.img}"><div class="p-3"><span class="badge badge-yellow">${p.badge}</span><h6 class="fw-bold mt-2 mb-1">${p.name}</h6><div class="price">N${p.price.toLocaleString()}</div><a href="shop.html#select-product" class="btn btn-dark w-100 mt-2">View & Buy</a></div></div></div>`).join(''); }
+loadHomeProducts();
+async function quickTrack(){ const id=document.getElementById('quickTrackInput').value.trim().toUpperCase(); const out=document.getElementById('quickTrackResult'); if(!id){ out.textContent='Please enter Order ID'; return; } out.textContent='Checking...'; try{ const res=await fetch('/api/track/'+id); const data=await res.json(); if(data.found){ out.innerHTML=`Order <b>${data.order.id}</b> is <b>${data.order.status}</b>. <a href="track.html">View full tracking</a>`; return; } }catch(e){} const demo={'FISH-2041':'Delivered','FISH-2042':'Out For Delivery','FISH-2043':'Preparing','FISH-2044':'Received'}; if(demo[id]){ out.innerHTML=`Order <b>${id}</b> is <b>${demo[id]}</b> (Demo). <a href="track.html">View full tracking</a>`; } else { out.textContent='Order not found. Try FISH-2041 or your real Order ID.'; } }
+</script>
+</body>
+</html>

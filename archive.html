@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishflow Project - Archive</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{ --yellow:#F3CC0D; --charcoal:#1A1A1A; --teal:#0E7C7B; --orange:#F57C00; --red:#D32F2F; }
+  body{ background:#F1F1F1; font-family:Arial, sans-serif; }
+  .sidebar{ background:var(--charcoal); color:white; min-height:100vh; position:sticky; top:0; } .sidebar a{ color:#ddd; text-decoration:none; display:block; padding:11px 14px; border-radius:10px; font-weight:600; } .sidebar a.active,.sidebar a:hover{ background:var(--yellow); color:#000; }
+  .logo{ font-weight:900; font-size:22px; } .logo span{ color:var(--yellow); }
+  .topbar{ background:var(--yellow); padding:14px 18px; border-radius:16px; }
+  .card-custom{ border:none; border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,.06); background:white; }
+  .stat-num{ font-size:26px; font-weight:900; } .small-muted{ color:#666; font-size:13px; }
+  .badge-yellow{ background:var(--yellow); color:#000; font-weight:800; } .badge-teal{ background:var(--teal); color:white; } .badge-orange{ background:var(--orange); color:white; } .badge-red{ background:var(--red); color:white; }
+  .tab-btn{ border:2px solid #1A1A1A; background:white; border-radius:999px; padding:9px 18px; font-weight:700; } .tab-btn.active{ background:var(--charcoal); color:var(--yellow); }
+  .btn-teal{ background:var(--teal); color:white; border:none; padding:9px 16px; border-radius:10px; font-weight:700; } .btn-yellow{ background:var(--yellow); color:#000; border:none; padding:9px 16px; border-radius:10px; font-weight:800; } .btn-dark-custom{ background:var(--charcoal); color:var(--yellow); border:none; padding:9px 16px; border-radius:10px; font-weight:700; }
+  .product-img{ width:48px; height:48px; object-fit:cover; border-radius:10px; }
+</style>
+</head>
+<body>
+<div class="container-fluid"><div class="row">
+<div class="col-md-3 col-lg-2 sidebar p-3"><div class="logo">FISHFLOW <span>PROJECT</span></div><p class="small-muted text-light mt-1">Admin - Archive</p><p class="small"><b>Admin:</b> Jonathan<br><span class="badge badge-yellow">Logged In</span></p><hr class="bg-light"><a href="admin.html">Dashboard</a><a href="admin.html#orders">Orders</a><a href="admin.html#inventory">Inventory & Stock</a><a href="archive.html" class="active">Archive</a><a href="admin.html#customers">Customers</a><hr class="bg-light"><a href="index.html">View Public Site</a><a href="shop.html">View Shop</a><a href="track.html">View Track Page</a><a href="track.html#admin">Logout</a></div>
+<div class="col-md-9 col-lg-10 p-3 p-md-4">
+<div class="topbar d-flex justify-content-between flex-wrap gap-2"><div><h4 class="fw-bold mb-0">Archive - From Day 1, Never Deleted</h4><span class="small">Every customer, every order, every stock movement is kept here. Connected to backend.</span></div><div class="d-flex gap-2 flex-wrap"><button class="btn-dark-custom" onclick="downloadAll()">Download Full Backup</button><button class="btn-teal" onclick="window.print()">Print Archive</button></div></div>
+<div class="row g-3 mt-3"><div class="col-6 col-lg-3"><div class="card card-custom p-3"><span class="small-muted">TOTAL CUSTOMERS ARCHIVED</span><div class="stat-num" id="aCustomers">0</div><span class="small">From first day</span></div></div><div class="col-6 col-lg-3"><div class="card card-custom p-3"><span class="small-muted">TOTAL ORDERS ARCHIVED</span><div class="stat-num" id="aOrders">0</div><span class="small">All orders ever</span></div></div><div class="col-6 col-lg-3"><div class="card card-custom p-3"><span class="small-muted">TOTAL REVENUE ARCHIVED</span><div class="stat-num">N<span id="aRevenue">0</span></div><span class="small">All time revenue</span></div></div><div class="col-6 col-lg-3"><div class="card card-custom p-3"><span class="small-muted">TOTAL STOCK MOVEMENTS</span><div class="stat-num" id="aStock">0</div><span class="small">In + Out + Restock</span></div></div></div>
+<div class="card card-custom p-3 mt-3"><div class="row g-2"><div class="col-md-4"><input id="searchBox" class="form-control" placeholder="Search archive... name, phone, Order ID, product" onkeyup="renderAll()"></div><div class="col-md-3"><select id="dateFilter" class="form-select" onchange="renderAll()"><option value="all">All Dates</option><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option><option value="2026-09">September 2026</option><option value="2026-08">August 2026</option></select></div><div class="col-md-3"><select id="typeFilter" class="form-select" onchange="renderAll()"><option value="all">All Payment Types</option><option value="Paystack">Paystack</option><option value="Flutterwave">Flutterwave</option><option value="PayPal">PayPal</option><option value="Interswitch">Interswitch</option></select></div><div class="col-md-2"><button class="btn-yellow w-100" onclick="resetFilters()">Reset</button></div></div></div>
+<div class="d-flex gap-2 flex-wrap mt-3"><button class="tab-btn active" id="btnCustomers" onclick="showTab('customers')">Customers Archive</button><button class="tab-btn" id="btnOrders" onclick="showTab('orders')">Orders Archive</button><button class="tab-btn" id="btnStock" onclick="showTab('stock')">Stock Archive</button></div>
+<div id="tab-customers" class="card card-custom p-4 mt-3"><div class="d-flex justify-content-between flex-wrap gap-2"><h5 class="fw-bold mb-0">Customers Archive</h5><button class="btn-teal" onclick="exportCustomers()">Export Customers CSV</button></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Customer</th><th>Phone / Email</th><th>First Order</th><th>Last Order</th><th>Orders</th><th>Total Spent</th><th>View</th></tr></thead><tbody id="customersBody"></tbody></table></div></div>
+<div id="tab-orders" class="card card-custom p-4 mt-3 d-none"><div class="d-flex justify-content-between flex-wrap gap-2"><h5 class="fw-bold mb-0">Orders Archive</h5><button class="btn-teal" onclick="exportOrders()">Export Orders CSV</button></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Item</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead><tbody id="ordersBody"></tbody></table></div></div>
+<div id="tab-stock" class="card card-custom p-4 mt-3 d-none"><div class="d-flex justify-content-between flex-wrap gap-2"><h5 class="fw-bold mb-0">Stock Archive</h5><button class="btn-teal" onclick="exportStock()">Export Stock CSV</button></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Qty</th><th>Cost / Unit</th><th>Stock After</th><th>Note</th></tr></thead><tbody id="stockBody"></tbody></table></div><div class="p-3 rounded mt-3" style="background:#FFF8DC;"><b>Stock Summary:</b> <span id="stockSummary"></span></div></div>
+<p class="text-center small-muted mt-4">Fishflow Project • Archive is Admin Only • Records are never deleted</p>
+</div></div></div>
+<script>
+let customersData = [
+  {name:"Adaeze O.", phone:"+234 800 000 0000", email:"adaeze@gmail.com", first:"2024-02-10", last:"2026-11-28", orders:12, spent:184000},
+  {name:"Chidi E.", phone:"+234 801 111 1111", email:"chidi@gmail.com", first:"2024-03-15", last:"2026-11-28", orders:8, spent:132500},
+  {name:"Fatima B.", phone:"+234 802 222 2222", email:"fatima@gmail.com", first:"2024-05-01", last:"2026-11-27", orders:6, spent:98000},
+  {name:"Tunde A.", phone:"+234 803 333 3333", email:"tunde@gmail.com", first:"2024-06-20", last:"2026-11-26", orders:5, spent:76500},
+  {name:"Ngozi M.", phone:"+234 804 444 4444", email:"ngozi@gmail.com", first:"2024-08-11", last:"2026-11-25", orders:4, spent:61000},
+];
+let ordersData = [
+  {id:"FISH-2041", date:"2026-11-28", customer:"Adaeze O.", phone:"+234 800 000 0000", item:"Smoked Catfish Bucket x 1", pay:"Paystack", total:15000, status:"Delivered"},
+  {id:"FISH-2042", date:"2026-11-28", customer:"Chidi E.", phone:"+234 801 111 1111", item:"Stockfish x 1", pay:"Flutterwave", total:18000, status:"Out For Delivery"},
+  {id:"FISH-2043", date:"2026-11-27", customer:"Fatima B.", phone:"+234 802 222 2222", item:"Smoked Catfish 1kg x 1", pay:"Paystack", total:12500, status:"Preparing"},
+  {id:"FISH-2044", date:"2026-11-26", customer:"Tunde A.", phone:"+234 803 333 3333", item:"Fresh Catfish x 1", pay:"PayPal", total:8500, status:"Received"},
+  {id:"FISH-2045", date:"2026-11-25", customer:"Ngozi M.", phone:"+234 804 444 4444", item:"Titus x 2 + Crayfish x 1", pay:"Interswitch", total:20500, status:"Delivered"},
+];
+let stockData = [
+  {date:"2026-11-28", product:"Smoked Catfish Bucket", img:"images/bucket.jpg", type:"OUT", qty:1, cost:9500, after:24, note:"Order FISH-2041"},
+  {date:"2026-11-28", product:"Stockfish", img:"images/stockfish.jpg", type:"OUT", qty:1, cost:11500, after:12, note:"Order FISH-2042"},
+  {date:"2026-11-27", product:"Smoked Catfish - 1kg", img:"images/smokedcatfish.jpg", type:"OUT", qty:1, cost:8000, after:18, note:"Order FISH-2043"},
+  {date:"2026-11-25", product:"Smoked Catfish Bucket", img:"images/bucket.jpg", type:"IN", qty:20, cost:9500, after:25, note:"Restock - New supply"},
+];
+function showTab(tab){ ['customers','orders','stock'].forEach(t=>{ document.getElementById('tab-'+t).classList.toggle('d-none',t!==tab); document.getElementById('btn'+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle('active',t===tab); }); }
+function matchesSearch(text){ const q=(document.getElementById('searchBox').value||'').toLowerCase(); return !q||text.toLowerCase().includes(q); }
+function renderAll(){
+  if(!window.backendLoaded){ document.getElementById('aCustomers').textContent=customersData.length+42; document.getElementById('aOrders').textContent=ordersData.length+119; document.getElementById('aRevenue').textContent=(ordersData.reduce((s,o)=>s+o.total,0)+495000).toLocaleString(); document.getElementById('aStock').textContent=stockData.length+86; }
+  const dateF=document.getElementById('dateFilter').value; const payF=document.getElementById('typeFilter').value;
+  const cBody=document.getElementById('customersBody'); cBody.innerHTML=''; customersData.filter(c=>matchesSearch(c.name+' '+c.phone+' '+c.email)).forEach(c=>{ cBody.innerHTML+=`<tr><td><b>${c.name}</b></td><td>${c.phone}<br><span class="small-muted">${c.email}</span></td><td>${c.first}</td><td>${c.last}</td><td>${c.orders}</td><td><b>N${c.spent.toLocaleString()}</b></td><td><button class="btn btn-sm btn-outline-dark" onclick="alert('Customer: ${c.name} - ${c.orders} orders - N${c.spent.toLocaleString()}')">View</button></td></tr>`; }); if(cBody.innerHTML==='') cBody.innerHTML='<tr><td colspan="7" class="text-center">No customers found.</td></tr>';
+  const oBody=document.getElementById('ordersBody'); oBody.innerHTML=''; ordersData.filter(o=>(dateF==='all'||o.date.startsWith(dateF))&&(payF==='all'||o.pay===payF)&&matchesSearch(o.id+' '+o.customer+' '+o.item+' '+o.phone)).forEach(o=>{ const color=o.status==='Delivered'?'badge-teal':o.status==='Out For Delivery'?'badge-orange':o.status==='Preparing'?'badge-yellow':'badge-red'; oBody.innerHTML+=`<tr><td><b>${o.id}</b></td><td>${o.date}</td><td>${o.customer}<br><span class="small-muted">${o.phone}</span></td><td>${o.item}</td><td>${o.pay}</td><td><b>N${o.total.toLocaleString()}</b></td><td><span class="badge ${color}">${o.status}</span></td></tr>`; }); if(oBody.innerHTML==='') oBody.innerHTML='<tr><td colspan="7" class="text-center">No orders found.</td></tr>';
+  const sBody=document.getElementById('stockBody'); sBody.innerHTML=''; let totalIn=0,totalOut=0; stockData.filter(s=>(dateF==='all'||s.date.startsWith(dateF))&&matchesSearch(s.product+' '+s.note)).forEach(s=>{ if(s.type==='IN') totalIn+=s.qty; else totalOut+=s.qty; const badge=s.type==='IN'?'badge-teal':'badge-red'; sBody.innerHTML+=`<tr><td>${s.date}</td><td><div class="d-flex gap-2 align-items-center"><img src="${s.img}" class="product-img"><b>${s.product}</b></div></td><td><span class="badge ${badge}">STOCK ${s.type}</span></td><td><b>${s.qty}</b></td><td>N${s.cost.toLocaleString()}</td><td>${s.after}</td><td>${s.note}</td></tr>`; }); if(sBody.innerHTML==='') sBody.innerHTML='<tr><td colspan="7" class="text-center">No stock records found.</td></tr>'; document.getElementById('stockSummary').textContent=`Total Stock IN: ${totalIn} units. Total Stock OUT: ${totalOut} units.`;
+}
+function resetFilters(){ document.getElementById('searchBox').value=''; document.getElementById('dateFilter').value='all'; document.getElementById('typeFilter').value='all'; renderAll(); }
+function downloadCSV(filename,rows){ const blob=new Blob([rows],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); }
+function exportCustomers(){ let csv='Name,Phone,Email,First Order,Last Order,Orders,Total Spent\n'; customersData.forEach(c=>{ csv+=`${c.name},${c.phone},${c.email},${c.first},${c.last},${c.orders},${c.spent}\n`; }); downloadCSV('fishflow-customers-archive.csv',csv); }
+function exportOrders(){ let csv='Order ID,Date,Customer,Item,Payment,Total,Status\n'; ordersData.forEach(o=>{ csv+=`${o.id},${o.date},${o.customer},${o.item},${o.pay},${o.total},${o.status}\n`; }); downloadCSV('fishflow-orders-archive.csv',csv); }
+function exportStock(){ let csv='Date,Product,Type,Qty,Cost Per Unit,Stock After,Note\n'; stockData.forEach(s=>{ csv+=`${s.date},${s.product},${s.type},${s.qty},${s.cost},${s.after},${s.note}\n`; }); downloadCSV('fishflow-stock-archive.csv',csv); }
+function downloadAll(){ exportCustomers(); exportOrders(); exportStock(); alert('Full backup downloaded - 3 files'); }
+async function loadArchiveFromBackend(){
+  try{
+    const ordersRes=await fetch('/api/admin/orders'); const realOrders=await ordersRes.json();
+    const custRes=await fetch('/api/admin/customers'); const realCustomers=await custRes.json();
+    const stockRes=await fetch('/api/admin/stock-log'); const realStock=await stockRes.json();
+    if(realOrders.length>0||realCustomers.length>0||realStock.length>0){ window.backendLoaded=true; }
+    if(realOrders.length>0){ ordersData=[]; realOrders.forEach(o=>ordersData.push({id:o.id,date:o.date,customer:o.customer_name,phone:o.customer_phone,item:JSON.parse(o.items||'[]').map(i=>i.name+' x '+i.qty).join(', '),pay:o.payment,total:o.total,status:o.status})); }
+    if(realCustomers.length>0){ customersData=[]; realCustomers.forEach(c=>customersData.push({name:c.name,phone:c.phone,email:c.email,first:c.first_order_date,last:c.last_order_date,orders:c.total_orders,spent:c.total_spent})); }
+    if(realStock.length>0){ stockData=[]; realStock.forEach(s=>stockData.push({date:s.date,product:s.product_name,img:'images/bucket.jpg',type:s.type,qty:s.qty,cost:s.cost,after:s.stock_after,note:s.note})); }
+    if(window.backendLoaded){
+      document.getElementById('aCustomers').textContent=customersData.length; document.getElementById('aOrders').textContent=ordersData.length; document.getElementById('aRevenue').textContent=ordersData.reduce((s,o)=>s+o.total,0).toLocaleString(); document.getElementById('aStock').textContent=stockData.length;
+    }
+    renderAll();
+  }catch(e){ console.log('Backend not running - using demo archive'); }
+}
+renderAll(); loadArchiveFromBackend();
+</script>
+</body>
+</html>
